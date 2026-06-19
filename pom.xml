@@ -39,7 +39,7 @@
     </scm>
 
     <properties>
-        <hytale.version>2026.05.07-5efa15f6d</hytale.version>
+        <hytale.version>0.5.6</hytale.version>
         <java.version>25</java.version>
 
         <core.version>4.9.0</core.version>
@@ -171,10 +171,6 @@
         <repository>
             <id>hytale-release</id>
             <url>https://maven.hytale.com/release</url>
-        </repository>
-        <repository>
-            <id>hytale-pre-release</id>
-            <url>https://maven.hytale.com/pre-release</url>
         </repository>
         <repository>
             <id>placeholderapi</id>
