@@ -39,7 +39,7 @@
     </scm>
 
     <properties>
-        <hytale.version>0.6.5</hytale.version>
+        <hytale.version>0.8.3</hytale.version>
         <java.version>25</java.version>
 
         <core.version>4.10.0</core.version>
