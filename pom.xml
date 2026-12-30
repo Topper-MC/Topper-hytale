@@ -43,7 +43,7 @@
         <java.version>25</java.version>
 
         <core.version>4.10.0</core.version>
-        <topper.version>4.19.1</topper.version>
+        <topper.version>4.25.0</topper.version>
     </properties>
 
     <build>
