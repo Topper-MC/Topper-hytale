@@ -33,7 +33,7 @@ public class TopperPlugin extends JavaPlugin {
     public TopperPlugin(@Nonnull JavaPluginInit init) {
         super(init);
         this.mainConfig = ConfigGenerator.newInstance(MainConfig.class, new GsonConfig(getDataDirectory().resolve("config.json").toFile(), new GsonBuilder().setPrettyPrinting().create()));
-        this.taskManager = new TaskManager();
+        this.taskManager = new TaskManager(this);
         this.valueProviderManager = new ValueProviderManager(this);
         this.topTemplate = new HyTopTemplate(this);
         this.hookManager = new HookManager(this);
@@ -68,7 +68,6 @@ public class TopperPlugin extends JavaPlugin {
     protected void shutdown() {
         playerNameManager.shutdown();
         topTemplate.disable();
-        taskManager.shutdown();
         hookManager.call(HookManager.Hook::shutdown);
     }
 

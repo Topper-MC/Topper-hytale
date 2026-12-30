@@ -86,20 +86,16 @@ public class HyTopTemplate extends TopPlayerNumberTemplate {
     public Agent createTask(Runnable runnable, NumberTopHolder.TaskType taskType, Map<String, Object> settings) {
         switch (taskType) {
             case STORAGE -> {
-                return plugin.getTaskManager().createTaskAgent(runnable, plugin.getMainConfig().getTaskSaveDelay(), true);
+                return plugin.getTaskManager().createTaskAgent(runnable, plugin.getMainConfig().getTaskSaveDelay());
             }
             case SET -> {
-                return plugin.getTaskManager().createTaskAgent(runnable, plugin.getMainConfig().getTaskUpdateSetDelay(), true);
+                return plugin.getTaskManager().createTaskAgent(runnable, plugin.getMainConfig().getTaskUpdateSetDelay());
             }
             case UPDATE -> {
-                boolean async = Optional.ofNullable(settings.get("async"))
-                        .map(Objects::toString)
-                        .map(Boolean::parseBoolean)
-                        .orElse(false);
-                return plugin.getTaskManager().createTaskAgent(runnable, plugin.getMainConfig().getTaskUpdateDelay(), async);
+                return plugin.getTaskManager().createTaskAgent(runnable, plugin.getMainConfig().getTaskUpdateDelay());
             }
             default -> {
-                return plugin.getTaskManager().createTaskAgent(runnable, 1000, true);
+                return plugin.getTaskManager().createTaskAgent(runnable, 1000);
             }
         }
     }

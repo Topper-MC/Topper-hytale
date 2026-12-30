@@ -51,7 +51,7 @@ public class PlayerNameManager {
     }
 
     public void setup() {
-        fetchAgent = plugin.getTaskManager().createTaskAgent(this::runFetch, 1000, true);
+        fetchAgent = plugin.getTaskManager().createTaskAgent(this::runFetch, 1000);
         fetchAgent.start();
     }
 
